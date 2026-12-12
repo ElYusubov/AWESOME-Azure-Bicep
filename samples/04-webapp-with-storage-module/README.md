@@ -2,6 +2,8 @@
 
 This sample introduces Bicep modules and shows how a deployment can be broken into smaller, reusable building blocks.
 
+> **Cost and cleanup:** This lab creates a paid Basic B1 App Service plan. Charges can continue while the plan exists, even if the web app is stopped. Storage usage can also incur charges. Review [costs and prerequisites](#costs-and-prerequisites) and [cleanup](#clean-up) before deploying.
+
 ## What you will learn
 
 - how to create a reusable Bicep module
@@ -42,31 +44,75 @@ flowchart LR
 
 This diagram shows how the storage module creates the foundational data resources, while the main template provisions the application resources and passes the storage information into the web app configuration.
 
-## Deploy with Azure CLI
+## Costs and prerequisites
+
+- The deployment creates a Linux web app, a **Basic B1 App Service plan**, a storage account, and a blob container. The B1 plan is a paid compute tier; the lab is not guaranteed to be free. Estimate costs for your subscription and region with [App Service pricing](https://azure.microsoft.com/pricing/details/app-service/) and [Storage pricing](https://azure.microsoft.com/pricing/details/storage/).
+- Follow the [first-deployment checklist](../../README.md#first-deployment-checklist) to install Azure CLI and Bicep, select a subscription, and understand the required permissions. The commands below use Azure CLI, including when run in PowerShell.
+- B1 availability, subscription quota, and regional capacity can limit deployment. After signing in and selecting your subscription, use the following command to list regions that support B1 Linux plans:
+
+  ```bash
+  az appservice list-locations --sku B1 --linux-workers-enabled --output table
+  ```
+
+  A listed region does not guarantee quota or available capacity. Check the subscription, region, and B1 usage and limits in the Azure portal under **Quotas > App Service**, where available. If needed, request a quota increase for the SKU and region or try another suitable region. See [App Service quota troubleshooting](https://learn.microsoft.com/en-us/troubleshoot/azure/app-service/troubleshoot-non-zone-redundant-quota-requests).
+
+## Prepare a resource group
+
+The examples use a dedicated resource group named `rg-bicep-lab4` in `eastus`. Sign in, check the selected subscription, and ensure the group does not already exist:
 
 ```bash
 az login
-az group create --name rg-bicep-lab --location eastus
+az account show --output table
+az group exists --name rg-bicep-lab4
+```
+
+Proceed only if the subscription is correct and the last command returns `false`. Otherwise, select the intended subscription or choose a new group name and replace `rg-bicep-lab4` in the commands below. If you choose another region, replace `eastus` as well. Use a group dedicated to this lab so cleanup cannot delete other labs or shared resources.
+
+The included deployment scripts default to `rg-bicep-lab`, not `rg-bicep-lab4`. If you use a script, supply your dedicated group name as the first Bash argument or the PowerShell `-ResourceGroup` parameter, and use that same name during cleanup.
+
+Run the deployment commands from this sample's directory.
+
+## Deploy with Azure CLI
+
+```bash
+az group create --name rg-bicep-lab4 --location eastus
 az deployment group create \
-  --resource-group rg-bicep-lab \
-  --template-file ./main.bicep \
+  --resource-group rg-bicep-lab4 \
   --parameters ./main.bicepparam
 ```
 
-## Deploy with PowerShell
+## Deploy with Azure CLI in PowerShell
 
 ```powershell
-az login
-az group create --name rg-bicep-lab --location eastus
+az group create --name rg-bicep-lab4 --location eastus
 az deployment group create `
-  --resource-group rg-bicep-lab `
-  --template-file ./main.bicep `
+  --resource-group rg-bicep-lab4 `
   --parameters ./main.bicepparam
 ```
 
 ## Challenge
 
-Open the module file and change the storage container name. Then redeploy and confirm the web app settings still reflect the module output values.
+Change `containerName` in `main.bicepparam`, redeploy, and confirm the web app settings reflect the new module output. The original container remains until you delete it or clean up the resource group.
+
+## Clean up
+
+When you finish, or if a deployment fails after creating resources, delete the dedicated group to avoid ongoing charges. **Deleting a resource group is irreversible and deletes every resource and its data in that group**, not just the resources from this lab. Do not delete a group containing other labs or shared resources.
+
+First confirm the subscription and inspect the group:
+
+```bash
+az account show --output table
+az resource list --resource-group rg-bicep-lab4 --output table
+```
+
+Only if it is the correct subscription and a disposable group, delete it and confirm when prompted:
+
+```bash
+az group delete --name rg-bicep-lab4
+az group exists --name rg-bicep-lab4
+```
+
+After deletion finishes, the last command should return `false`. You can also check **Resource groups** in the [Azure portal](https://portal.azure.com/). If deletion fails or the group remains, check for errors or resource locks and resolve them before assuming charges have stopped. See [delete resource groups](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/delete-resource-group) for guidance.
 
 ## Why modularity matters
 
