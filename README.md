@@ -466,7 +466,7 @@ Use a test resource group for practice. Delete it when you finish to avoid leavi
 - [Using the Microsoft Azure Bicep Graph Extension to Create Security Groups and Assign Roles in an Azure Landing Zone](https://mmachniak.net/2025/08/11/Bicep-Graph-Extension-ALZ-RBAC/)
 - [What are Bicep Decorators](https://blog.builtwithcaffeine.cloud/posts/2025-10-bicep-decorators/)
 - [What are the good options to manage sensitive info in Azure Bicep?](https://thecloudmarathoner.com/index.php/2021/11/16/managing-azure-bicep-sensitive-info-with-key-vault/)
-- [What is new in Azure Bicep v0.4?](https://thecloudmarathoner.com/index.php/2021/09/02/how-to-check-and-update-azure-cli-verison-on-your-workstation/)
+- [What is new in Azure Bicep v0.4?](https://thecloudmarathoner.com/index.php/2021/07/30/what-is-new-in-azure-bicep-v0-4/)
 - [Whitelisting your Public IP with Azure Bicep and PowerShell](https://luke.geek.nz/azure/whitelisting-your-public-ip-with-azure-bicep/)
   
 ### Community Tools
