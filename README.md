@@ -13,7 +13,7 @@ New to Bicep? Bicep lets you describe the Azure resources you want in a readable
 
 ### Before you start
 
-Choose one way to deploy the labs: Azure CLI or PowerShell. Use its quick-start guide below to prepare your environment.
+Follow the [first-deployment checklist](#first-deployment-checklist) to prepare your environment, deploy Lab 1, and clean up.
 
 ### Set up and learn more
 
@@ -22,6 +22,121 @@ Choose one way to deploy the labs: Azure CLI or PowerShell. Use its quick-start 
 - [Official Microsoft Learn Bicep paths](#microsoft-learn)
 - [Official Bicep documentation](#official-docs)
 - [Community Articles](#community-articles)
+
+### First-deployment checklist
+
+1. **Get access and review costs.** You need an active [Azure subscription](https://azure.microsoft.com/free/) and permission to create and delete a resource group. You also need permission to deploy resources and manage deployments within it; for example, the Contributor role at the appropriate scope typically provides these permissions. Ask your Azure administrator if you are unsure.
+
+   Lab 1 creates a storage account that can incur charges. Lab 4 also creates a **paid B1 App Service plan** and may incur ongoing charges. Check [Azure pricing](https://azure.microsoft.com/pricing/) for your region and subscription before deploying; free credits or allowances are not guaranteed to cover usage.
+
+2. **Get the samples.** On the [repository page](https://github.com/ElYusubov/AWESOME-Azure-Bicep), choose **Code > Download ZIP** and extract it, or clone the repository. Open a terminal in the extracted or cloned repository's root folder and enter the Lab 1 folder:
+
+   ```text
+   cd samples/01-storage-account
+   ```
+
+3. **Choose and set up one deployment tool.** The Azure CLI can run in Bash or PowerShell. Azure PowerShell is a separate set of `Az` cmdlets; the PowerShell examples in the lab READMEs and scripts currently use the Azure CLI.
+
+   - **Azure CLI:** Follow the [Azure CLI quick start](./Azure-CLI.md) to install the CLI and Bicep. These labs use `.bicepparam` files, which require Azure CLI 2.53.0 or later and Bicep CLI 0.22.x or later. Check your versions and install Bicep if needed:
+
+     ```text
+     az --version
+     az bicep install
+     az bicep version
+     ```
+
+   - **Azure PowerShell:** Follow the [PowerShell quick start](./PowerShell.md) to install Azure PowerShell and the standalone Bicep CLI. For `.bicepparam` files, use Azure PowerShell 10.4.0 or later and Bicep CLI 0.22.x or later. Verify them in PowerShell:
+
+     ```powershell
+     Get-Module Az -ListAvailable | Select-Object Name, Version
+     bicep --version
+     ```
+
+     Azure CLI's `az bicep install` does not install the standalone Bicep CLI needed by Azure PowerShell. See the [official installation guide](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/install) if needed.
+
+4. **Sign in and select the intended subscription.** Replace `<subscription-id>` with the ID shown in the list. Stop if the final command does not show the subscription you intend to use.
+
+   Azure CLI:
+
+   ```text
+   az login
+   az account list --output table
+   az account set --subscription "<subscription-id>"
+   az account show --output table
+   ```
+
+   Azure PowerShell:
+
+   ```powershell
+   Connect-AzAccount
+   Get-AzSubscription
+   Set-AzContext -SubscriptionId "<subscription-id>"
+   Get-AzContext
+   ```
+
+5. **Create a dedicated resource group.** A resource group holds the lab resources. Use a new group only for practice: deleting it later removes *everything* in it. The commands below use `rg-bicep-first` in `eastus`; select a region available to your subscription. Before creating the group, check that its name is not already in use in the selected subscription. If it is, choose another name and replace `rg-bicep-first` throughout the remaining commands.
+
+   Azure CLI: `az group exists --name rg-bicep-first` should return `false`.
+
+   ```text
+   az group create --name rg-bicep-first --location eastus
+   ```
+
+   Azure PowerShell: `Get-AzResourceGroup | Where-Object { $_.ResourceGroupName -eq 'rg-bicep-first' }` should return no group.
+
+   ```powershell
+   New-AzResourceGroup -Name rg-bicep-first -Location eastus
+   ```
+
+6. **Deploy Lab 1.** From the Lab 1 folder, run one command below. The parameter file refers to `main.bicep` and uses its default values. If the deployment fails, read the error and check your subscription and permissions. A failed deployment can still leave resources behind, so follow the cleanup step if you stop.
+
+   Azure CLI:
+
+   ```text
+   az deployment group create --name first-bicep-lab --resource-group rg-bicep-first --parameters main.bicepparam
+   ```
+
+   Azure PowerShell:
+
+   ```powershell
+   New-AzResourceGroupDeployment -Name first-bicep-lab -ResourceGroupName rg-bicep-first -TemplateParameterFile ./main.bicepparam
+   ```
+
+7. **Verify the result.** The deployment should report `Succeeded` and output a storage account name and ID. Check the deployment and resource group in the [Azure portal](https://portal.azure.com/) or with the commands below.
+
+   Azure CLI:
+
+   ```text
+   az deployment group show --name first-bicep-lab --resource-group rg-bicep-first --query "{state:properties.provisioningState,outputs:properties.outputs}"
+   az storage account list --resource-group rg-bicep-first --output table
+   ```
+
+   Azure PowerShell:
+
+   ```powershell
+   Get-AzResourceGroupDeployment -Name first-bicep-lab -ResourceGroupName rg-bicep-first
+   Get-AzResource -ResourceGroupName rg-bicep-first
+   ```
+
+8. **Clean up when finished.** First confirm the selected subscription and group name, and ensure the group contains only resources you are happy to delete. The following permanently deletes the group and all its resources, including data. Do not delete a shared or existing group.
+
+   Azure CLI:
+
+   ```text
+   az group delete --name rg-bicep-first
+   az group exists --name rg-bicep-first
+   ```
+
+   Confirm the deletion when prompted. Once deletion finishes, the second command should return `false`.
+
+   Azure PowerShell:
+
+   ```powershell
+   Remove-AzResourceGroup -Name rg-bicep-first
+   Get-AzResourceGroup | Where-Object { $_.ResourceGroupName -eq 'rg-bicep-first' }
+   ```
+
+   Confirm the deletion when prompted. Once it finishes, the second command should return no group. Check the Azure portal if deletion fails or a resource remains.
 
 ### Learn Bicep with four hands-on labs
 

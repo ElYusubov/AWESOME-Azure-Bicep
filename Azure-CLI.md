@@ -1,4 +1,3 @@
-```markdown
 # AWESOME Azure Bicep 💪 with CLI (Beginner friendly)
 
 This short guide helps new developers and students get started using Azure CLI together with Bicep files. It covers the minimum requirements, how to check/update the CLI, how to install the Bicep tooling, and the most common commands and workflows you'll use while developing and deploying Bicep templates.
@@ -14,7 +13,7 @@ This short guide helps new developers and students get started using Azure CLI t
 
 ## Prerequisites
 - An Azure subscription (you can create a free one at https://azure.microsoft.com/free/)
-- Azure CLI version 2.20.0 or later (required for the integrated Bicep support)
+- Azure CLI version 2.53.0 or later and Bicep CLI 0.22.x or later for the labs' `.bicepparam` files
 - A terminal (PowerShell, Bash, macOS Terminal, Windows Terminal, etc.)
 
 Official install docs:
@@ -32,7 +31,7 @@ Run:
 ```bash
 az --version
 ```
-Look for the top-line version (e.g., `azure-cli 2.XX.X`). If it is older than 2.20.0, update the CLI (see install docs above).
+Look for the top-line version (e.g., `azure-cli 2.XX.X`). If it is older than 2.53.0, update the CLI (see install docs above).
 
 A quick way to upgrade the CLI (if supported on your platform):
 ```bash
@@ -133,4 +132,3 @@ az deployment group list --resource-group myResourceGroup
 ---
 
 Keep this guide handy while you practice. Start small, iterate on your Bicep files, and use `az deployment ... validate` to catch issues before applying changes.
-```
