@@ -43,7 +43,7 @@ flowchart LR
 
 ## Cost and subscription
 
-The Basic B1 App Service plan is paid compute and can continue to incur charges while the web app is stopped. Storage capacity, transactions, and data retrieval can also incur charges. Check [App Service pricing](https://azure.microsoft.com/pricing/details/app-service/) and [Storage pricing](https://azure.microsoft.com/pricing/details/storage/) for your region and subscription. Free credits or allowances are not guaranteed to cover usage.
+The Basic B1 App Service plan is paid compute and can continue to incur charges while the web app is stopped. Storage capacity, transactions, and data retrieval can also incur charges. Check [App Service pricing](https://azure.microsoft.com/en-us/pricing/details/app-service/linux/#pricing) and [Storage pricing](https://azure.microsoft.com/en-us/pricing/details/storage/blobs/) for your region and subscription. Free credits or allowances are not guaranteed to cover usage.
 
 Confirm that the intended subscription is selected before creating the resource group. Use the dedicated group `rg-bicep-lab4` below. If that name already exists, choose another group name and replace it in every command. Do not deploy into or delete a group that contains resources you need to keep.
 

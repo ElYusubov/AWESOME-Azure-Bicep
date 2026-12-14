@@ -24,7 +24,7 @@ The template creates one `Microsoft.Storage/storageAccounts` resource with Stand
 
 ## Cost and subscription
 
-Storage capacity and operations can incur charges. Check [Azure pricing](https://azure.microsoft.com/pricing/) for your region and subscription; free credits or allowances are not guaranteed to cover usage. Confirm that the intended subscription is selected before creating the resource group.
+Storage capacity and operations can incur charges. Check [Azure pricing](https://azure.microsoft.com/en-us/pricing/) for your region and subscription; free credits or allowances are not guaranteed to cover usage. Confirm that the intended subscription is selected before creating the resource group.
 
 Use the dedicated group `rg-bicep-lab2` below. If that name already exists, choose another group name and replace it in every command. Do not deploy into or delete a group that contains resources you need to keep.
 
