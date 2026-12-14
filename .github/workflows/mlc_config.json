@@ -35,7 +35,7 @@
       "pattern": "^https://4bes.nl"
     },
     {
-       "pattern": "^ https://azure.microsoft.com"
+       "pattern": "^https://azure.microsoft.com"
     }
   ]
 }
