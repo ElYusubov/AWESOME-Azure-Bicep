@@ -25,7 +25,7 @@ Follow the [first-deployment checklist](#first-deployment-checklist) to prepare 
 
 ### First-deployment checklist
 
-1. **Get access and review costs.** You need an active [Azure subscription](https://azure.microsoft.com/free/) and permission to create and delete a resource group. You also need permission to deploy resources and manage deployments within it; for example, the Contributor role at the appropriate scope typically provides these permissions. Ask your Azure administrator if you are unsure.
+1. **Get access and review costs.** You need an active [Azure subscription](https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account?icid=azurefreeaccount) and permission to create and delete a resource group. You also need permission to deploy resources and manage deployments within it; for example, the Contributor role at the appropriate scope typically provides these permissions. Ask your Azure administrator if you are unsure.
 
    Lab 1 creates a storage account that can incur charges. Lab 4 also creates a **paid B1 App Service plan** and may incur ongoing charges. Check [Azure pricing](https://azure.microsoft.com/pricing/) for your region and subscription before deploying; free credits or allowances are not guaranteed to cover usage.
 
